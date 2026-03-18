@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanhui-Qiao/Home</title>
+  <style>
+    :root {
+      --bg: #f7f7f8;
+      --card: #ffffff;
+      --text: #222;
+      --muted: #666;
+      --line: #e7e7eb;
+      --primary: #6c63ff;
+      --primary-light: #f2f1ff;
+      --accent: #ff6b57;
+      --shadow: 0 8px 24px rgba(0,0,0,0.06);
+      --radius: 18px;
+      --nav-h: 70px;
+      --left-w: 280px;
+      --content-w: 760px;
+      --timeline-w: 150px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav a {
+      font-size: 15px;
+      color: #333;
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .nav a:hover::after,
+    .nav a.active::after {
+      width: 100%;
+    }
+
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+      display: grid;
+      grid-template-columns: var(--left-w) minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: calc(var(--nav-h) + 20px);
+      align-self: start;
+    }
+
+    .profile-card {
+      background: transparent;
+      padding: 12px 8px;
+    }
+
+    .avatar {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 18px;
+      border: 1px solid #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .name {
+      font-size: 28px;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .tagline {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .meta {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #444;
+      font-size: 14px;
+    }
+
+    .meta-item span:first-child {
+      width: 18px;
+      text-align: center;
+      opacity: 0.9;
+    }
+
+    .main {
+      display: grid;
+      grid-template-columns: minmax(0, var(--content-w)) var(--timeline-w);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .content {
+      min-width: 0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: 800;
+      margin: 10px 0 20px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--primary);
+      display: inline-block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px 28px;
+      margin-bottom: 18px;
+    }
+
+    .about p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      line-height: 1.95;
+      color: #333;
+    }
+
+    .about strong {
+      color: var(--primary);
+    }
+
+    .quote {
+      margin-top: 14px;
+      background: #f8f8ff;
+      border-left: 4px solid #dad8ff;
+      padding: 18px 20px;
+      border-radius: 12px;
+      color: #666;
+      font-style: italic;
+    }
+
+    .year-card {
+      position: relative;
+      padding-top: 18px;
+    }
+
+    .year {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 0 0 12px;
+    }
+
+    .timeline-list {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .timeline-list li {
+      margin: 12px 0;
+      line-height: 1.9;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .timeline-list .highlight {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      color: #fff;
+      background: var(--accent);
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .right-anchor {
+      position: sticky;
+      top: calc(var(--nav-h) + 20px);
+      align-self: start;
+    }
+
+    .anchor-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .anchor-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .anchor-list {
+      display: grid;
+      gap: 6px;
+    }
+
+    .anchor-list a {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 10px;
+      color: #555;
+      font-size: 15px;
+      transition: all 0.2s ease;
+    }
+
+    .anchor-list a:hover,
+    .anchor-list a.current {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .contact-item strong {
+      color: var(--primary);
+      margin-right: 8px;
+    }
+
+    footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+      color: #8a8a8a;
+      font-size: 14px;
+    }
+
+    @media (max-width: 1080px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .main {
+        grid-template-columns: 1fr;
+      }
+
+      .right-anchor {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        height: auto;
+      }
+
+      .topbar-inner {
+        padding: 14px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav {
+        gap: 16px;
+      }
+
+      .page {
+        padding: 20px 16px 40px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .name {
+        font-size: 24px;
+      }
+
+      .year {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page" id="home">
+    <aside class="sidebar">
+      <div class="profile-card">
+        <img class="avatar" src="images/1.jpg" />
+        <h1 class="name">Wanhui-Qiao</h1>
+        <p class="tagline">Or just call me Joe</p>
+
+        <div class="meta">
+          <div class="meta-item"><span>📍</span><span>Xuzhou , China</span></div>
+          <div class="meta-item"><span>🏫</span><span>Nanjing Tech University（China）</span></div>
+          <div class="meta-item"><span>✉️</span>qwh09082025@163.com<span></span></div>
+          <div class="meta-item"><span>🐙</span><a href="#">GitHub</a></div>
+          <div class="meta-item"><span>📝</span><a href="#">CSDN / Blog</a></div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="main">
+      <div class="content">
+        <section id="about">
+          <h2 class="section-title">About Me</h2>
+          <div class="card about">
+              <p>📘 <strong> B.Eng. in Artificial Intelligence</strong> — Nanjing Tech University, China <span style="color: red;">(In progress) </span></p>
+
+              <p>I am dedicated to combining <strong>academic research with practical applications </strong> to produce work that is truly valuable.</p>
+
+            <p>I am passionate about participating in research, competitions, and engineering projects, and I enjoy engaging in ongoing dialogue with professors, classmates, and peers. This page showcases my experiences, achievements, projects, and personal growth.</p>
+
+            <div class="quote">“Muscles grow through tears， strength is built through discomfort.”</div>
+          </div>
+        </section>
+
+        <section id="resume">
+          <h2 class="section-title">Recent Highlights</h2>
+
+          <article class="card year-card" id="y2026">
+            <h3 class="year">2026</h3>
+            <ul class="timeline-list">
+              <li>May. 2026：Awarded <span class="highlight">First-Class Comprehensive Scholarship</span> by Nanjing Tech University.</li>
+              <li>March. 2026：Accept <span class="highlight">Paper: 《Dual-Stream Feature Decoupling and Temporal Variational Bayesian Infer-ence for Ship Re-Identification with Incomplete Data》</span></li>
+            </ul>
+          </article>
+
+          <article class="card year-card" id="y2025">
+            <h3 class="year">2025</h3>
+            <ul class="timeline-list">
+                <h3 class="type">Scholarship</h3>
+              <li>December. 2025：Awarded <span class="highlight">Principal's Scholarship</span>(Awarded to only 25 students university-wide)</li>
+              <li>December. 2025：Awarded <span class="highlight">“Puxin Elite” Scholarship</span></li>
+              <li>November. 2025：Awarded <span class="highlight">First-Class Comprehensive Scholarship</span> by Nanjing Tech University.</li>
+              <li>April. 2025：Awarded <span class="highlight">First-Class Comprehensive Scholarship</span> by Nanjing Tech University.</li>
+                <h3 class="type">Research Competition</h3>
+              <li>October. 2025：2025 China Robot Competition and RoboCup China Championship (China Robot Competition Division) – Innovation and Creativity Competition – “AI+: Creating the Future” (National Finals) <span class="highlight">Third Prize</span>。</li>
+              <li>August. 2025：Awarded <span class="highlight">Second Prize</span>at the National Robotics and Artificial Intelligence Competition</li>
+              <li>December. 2025：Awarded <span class="highlight">Second Prize</span>at the Ruikang Robot Developer Competition</li>
+               <li>December. 2025：Awarded <span class="highlight">“H” Prize</span>at the Mathematical Contest in Modeling MCM/ICM</li>
+              <li>November. 2025：<span class="highlight">Fourth author on a granted invention patent</span>a method of detecting vessels in remote sensing images based on multi-teacher and feature distillation.</li>
+              <li>May. 2025：<span class="highlight">Patent (Pending) First Author:</span>A Ship Re-identification Method Based on Dual-Stream Feature Decoupling and Temporal Bayesian Inference</li>
+              <li>August. 2025：<span class="highlight">First author of a software copyright (already licensed): </span>Interactive Medical Image Segmentation System</li>
+              <li>August. 2025：<span class="highlight">First author of a software copyright (already licensed): </span>Zhipai Lingxi · Digital Twin System for Intelligent Card Games</li>
+              <li>January. 2025：<span class="highlight">First author of a software copyright (already licensed): </span>A Student Management System Built with Django</li>
+                <h3 class="type">College Experience</h3>
+              <li>December. 2025：<span class="highlight">School-level </span>Merit Student</li>
+              <li>December. 2025：<span class="highlight">School-Wide</span> Outstanding Class Officer</li>
+              <li>October. 2025：<span class="highlight">Outstanding Individual</span>  in Social Practice</li>
+              <li>May. 2025：<span class="highlight">Outstanding League Member</span></li>
+
+            </ul>
+          </article>
+
+          <article class="card year-card" id="y2024">
+            <h3 class="year">2024</h3>
+            <ul class="timeline-list">
+                <h3 class="type">Scholarship</h3>
+              <li>November. 2024：Awarded <span class="highlight">First-Class Comprehensive Scholarship</span> by Nanjing Tech University.</li>
+              <li>April. 2024：Awarded <span class="highlight">Second-Class Comprehensive Scholarship</span> by Nanjing Tech University.</li>
+                 <h3 class="type">Research Competition</h3>
+              <li>October. 2024：Join<span class="highlight">Professor Zhang Xiaorui's </span> research team</li>
+                <h3 class="type">College Experience</h3>
+              <li>November. 2024：Selected for<span class="highlight">r the "Thousands Schools, Thousand Projects" National Online Exhibition</span></li>
+              <li>December. 2024：<span class="highlight">School-level </span>Merit Student</li>
+            </ul>
+          </article>
+
+          <article class="card year-card" id="y2023">
+            <h3 class="year">2023</h3>
+            <ul class="timeline-list">
+              <li>September. 2023：Enrolled at the School of Computer and Information Engineering (School of Artificial Intelligence) at Nanjing University of Technology</li>
+            </ul>
+          </article>
+
+
+        </section>
+
+        <section id="contact">
+          <h2 class="section-title">Contact</h2>
+          <div class="card">
+            <div class="contact-list">
+              <div class="contact-item"><strong>🏫 School：</strong>School of Computer and Information Engineering (School of Artificial Intelligence)
+</div>
+              <div class="contact-item"><strong>📍 Address：</strong>No. 30 Puzhu South Road, Jiangpu Campus, Nanjing University of Technology</div>
+              <div class="contact-item"><strong> ✉  Email：</strong>qwh09082025@163.com</div>
+            </div>
+          </div>
+        </section>
+
+
+      </div>
+
+      <aside class="right-anchor">
+        <div class="anchor-card">
+          <div class="anchor-title">Traces of Time</div>
+          <div class="anchor-list">
+            <a href="#y2026" class="current">→ 2026</a>
+            <a href="#y2025">→ 2025</a>
+            <a href="#y2024">→ 2024</a>
+            <a href="#y2023">→ 2023</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2026 Wanhui-Qiao. Built for GitHub Pages.</div>
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll('.year-card');
+    const navLinks = document.querySelectorAll('.anchor-list a');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.remove('current'));
+          const active = document.querySelector(`.anchor-list a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('current');
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -60% 0px',
+      threshold: 0.1
+    });
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
